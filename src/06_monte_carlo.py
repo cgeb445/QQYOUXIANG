@@ -19,17 +19,15 @@ from scipy import stats
 # 复用全局样式（含 SimHei 中文字体 + seed）
 sys.path.append(str(Path(__file__).resolve().parents[1] / 'config'))
 from style import setup_style, COLORS  # noqa: E402
+import params as P  # noqa: E402
 
-ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT / 'artifacts' / 'data'
-FIG = ROOT / 'artifacts' / 'figures'
-FIG.mkdir(parents=True, exist_ok=True)
+P.ensure_dirs()
 
 setup_style()
-np.random.seed(42)  # 显式再设一次，保证蒙特卡洛可复现
+np.random.seed(P.PARAMS['seed'])  # 显式再设一次，保证蒙特卡洛可复现
 
 # ===== 1. 读取 GBM 参数 =====
-with open(DATA / 'gbm_params.json', encoding='utf-8') as f:
+with open(P.GBM_PARAMS_JSON, encoding='utf-8') as f:
     p = json.load(f)
 S0 = p['S0']
 mu_daily = p['mu_daily']
@@ -38,7 +36,7 @@ horizon_days = p['horizon_days']   # 126 个交易日（6 个月）
 
 # ===== 2. 蒙特卡洛：一次性向量化模拟 10000 条路径 =====
 # GBM 离散按日步进：S(t+1)=S(t)*exp((mu_d-0.5*sigma_d^2)+sigma_d*Z)，Z~N(0,1)
-n_sims = 10000
+n_sims = P.PARAMS['n_sims']
 drift = mu_daily - 0.5 * sigma_daily ** 2
 Z = np.random.standard_normal((horizon_days, n_sims))   # (126,10000) 每日每路径随机冲击
 daily_factor = np.exp(drift + sigma_daily * Z)          # 每日价格乘子
@@ -49,8 +47,8 @@ price_paths = np.vstack([np.full(n_sims, S0), price_paths])  # 接上起点 S0 �
 final_prices = price_paths[-1, :]
 
 # ===== 3b. 构造未来交易日轴（含起点共 127 个时间点）=====
-# clean_nvda.csv 最后交易日 2026-06-08，从次日起取 126 个工作日
-last_date = pd.read_csv(DATA / 'clean_nvda.csv').iloc[-1, 0]
+# clean.csv 最后交易日，从次日起取 126 个工作日
+last_date = pd.read_csv(P.CLEAN_CSV).iloc[-1, 0]
 future_dates = pd.bdate_range(
     start=pd.Timestamp(last_date) + pd.Timedelta(days=1),
     periods=horizon_days,
@@ -123,12 +121,12 @@ ax.legend(loc='upper left', framealpha=0.85, edgecolor=COLORS['light'],
           facecolor='white')
 fig.autofmt_xdate()
 fig.tight_layout()
-fig.savefig(FIG / '04_mc_dist.png', dpi=120)
+fig.savefig(P.FIG_MC_DIST, dpi=120)
 plt.close(fig)
 
 # ===== 6. 保存结果供后续复用 =====
 np.savez(
-    DATA / 'mc_results.npz',
+    P.MC_RESULTS_NPZ,
     final_prices=final_prices,
     price_paths=price_paths,                       # 全价格矩阵 (127,10000)
     dates=date_axis.astype('datetime64[D]'),       # 未来日期轴 (127,)
@@ -141,4 +139,4 @@ np.savez(
 
 print(f'扇形图末端(第126天) 90%带: [{q05[-1]:.2f}, {q95[-1]:.2f}]  '
       f'50%带: [{q25[-1]:.2f}, {q75[-1]:.2f}]  中位数: {q50[-1]:.2f}')
-print('已保存 artifacts/data/mc_results.npz 与 artifacts/figures/04_mc_dist.png')
+print('已保存 mc_results.npz 与 04_mc_dist.png')

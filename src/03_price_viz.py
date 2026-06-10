@@ -2,21 +2,24 @@
 
 适合初学者阅读：每一步都有中文注释，重点是清楚、规范、容易解释。
 """
-# 让脚本能找到项目根目录下的 config 模块
+# 统一路径机制：基于本文件位置找到 config 目录并导入
 import sys
-sys.path.insert(0, '.')
+from pathlib import Path
+sys.path.append(str(Path(__file__).resolve().parents[1] / 'config'))
 
 import pandas as pd                                   # 读取数据
 import matplotlib.pyplot as plt                       # 画图
 from matplotlib.ticker import FuncFormatter           # 自定义纵轴格式（美元）
 
-from config.style import setup_style, COLORS          # 全局样式 + 配色
+from style import setup_style, COLORS                 # 全局样式 + 配色
+import params as P                                    # 集中参数配置
 
 # 第 0 步：应用全局样式（统一字体、尺寸、中文字体防乱码）
 setup_style()
+P.ensure_dirs()
 
 # 第 1 步：读取已清洗好的数据，把 Date 列解析为日期并设为索引
-df = pd.read_csv('artifacts/data/clean_nvda.csv', parse_dates=['Date'], index_col='Date')
+df = pd.read_csv(P.CLEAN_CSV, parse_dates=['Date'], index_col='Date')
 
 # 第 2 步：创建一张折线图（一个画布 fig 和一个坐标系 ax）
 fig, ax = plt.subplots()
@@ -49,8 +52,8 @@ ax.annotate(f'最新价 ${last_price:.2f}',
 fig.tight_layout()
 
 # 第 8 步：保存图片（dpi 用样式默认 120，bbox_inches 去掉多余白边）
-fig.savefig('artifacts/figures/01_price_trend.png', bbox_inches='tight')
+fig.savefig(P.FIG_PRICE, bbox_inches='tight')
 
 # 在终端打印结果，方便确认
-print(f'图表已生成：artifacts/figures/01_price_trend.png')
+print(f'图表已生成：{P.FIG_PRICE}')
 print(f'最新交易日 {last_date.date()} 的收盘价为 ${last_price:.2f}')

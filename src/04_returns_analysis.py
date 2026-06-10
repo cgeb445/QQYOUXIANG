@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """NVDA 每日对数收益率分析（04 收益率分析 agent）。
 
-输入：artifacts/data/clean_nvda.csv（Date 索引 + Price 列）
+输入：artifacts/data/clean.csv（Date 索引 + Price 列）
 输出：
   - artifacts/figures/02_returns.png（1x2 子图：左时序，右分布+正态拟合）
   - artifacts/data/log_returns.csv（Date + Price + Log_Return）
@@ -9,9 +9,10 @@
 """
 import sys
 import json
+from pathlib import Path
 
-# 让 Python 能找到项目根目录下的 config 包
-sys.path.insert(0, '.')
+# 统一路径机制：基于本文件位置找到 config 目录并导入
+sys.path.append(str(Path(__file__).resolve().parents[1] / 'config'))
 
 import numpy as np
 import pandas as pd
@@ -19,11 +20,13 @@ import matplotlib.pyplot as plt
 from scipy import stats
 
 # 复用全局样式（含 SimHei 中文字体，防乱码）
-from config.style import setup_style, COLORS
+from style import setup_style, COLORS
+import params as P
 setup_style()
+P.ensure_dirs()
 
 # 1. 读取已清洗的收盘价数据，把 Date 解析为日期索引
-df = pd.read_csv('artifacts/data/clean_nvda.csv', parse_dates=['Date'], index_col='Date')
+df = pd.read_csv(P.CLEAN_CSV, parse_dates=['Date'], index_col='Date')
 
 # 2. 计算每日对数收益率：Log_Return = ln(今日价格 / 前一日价格)
 df['Log_Return'] = np.log(df['Price'] / df['Price'].shift(1))
@@ -62,11 +65,11 @@ ax2.set_ylabel('密度')
 ax2.legend()
 
 fig.tight_layout()
-fig.savefig('artifacts/figures/02_returns.png', dpi=120, bbox_inches='tight')
+fig.savefig(P.FIG_RETURNS, dpi=120, bbox_inches='tight')
 plt.close(fig)
 
 # 6. 保存对数收益率数据（含 Price + Log_Return）
-df.to_csv('artifacts/data/log_returns.csv')
+df.to_csv(P.LOG_RETURNS_CSV)
 
 # 7. 保存描述性统计为 JSON（均为浮点数）
 stats_dict = {
@@ -76,7 +79,7 @@ stats_dict = {
     'kurtosis': float(kurt),
     'count': count,
 }
-with open('artifacts/data/return_stats.json', 'w', encoding='utf-8') as f:
+with open(P.RETURN_STATS_JSON, 'w', encoding='utf-8') as f:
     json.dump(stats_dict, f, ensure_ascii=False, indent=2)
 
 # 7b. 生成完整描述性统计摘要（供展示与报告使用）
@@ -94,12 +97,12 @@ summary_dict = {
     '最大值': float(summary['max']),
     '偏度': float(skew),
     '峰度': float(kurt),
-    '年化收益率': float(mean * 252),       # 日均收益年化
-    '年化波动率': float(std * np.sqrt(252)),  # 日波动年化
+    '年化收益率': float(mean * P.PARAMS['steps_per_year']),       # 日均收益年化
+    '年化波动率': float(std * np.sqrt(P.PARAMS['steps_per_year'])),  # 日波动年化
 }
 # 存为摘要 CSV（两列：指标 / 数值），方便报告引用
 pd.Series(summary_dict, name='对数收益率').to_csv(
-    'artifacts/data/return_summary.csv', encoding='utf-8-sig')
+    P.RETURN_SUMMARY_CSV, encoding='utf-8-sig')
 
 # 8. 控制台简单报告
 print('样本数 count :', count)
@@ -113,4 +116,4 @@ print('\n===== NVDA 对数收益率 · 描述性统计摘要 =====')
 for k, v in summary_dict.items():
     print(f'{k:　<8}: {v:.6f}' if isinstance(v, float) else f'{k:　<8}: {v}')
 
-print('\n已保存：artifacts/figures/02_returns.png, log_returns.csv, return_stats.json, return_summary.csv')
+print('\n已保存：02_returns.png, log_returns.csv, return_stats.json, return_summary.csv')

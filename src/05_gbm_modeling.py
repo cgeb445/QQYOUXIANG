@@ -14,33 +14,31 @@ import matplotlib.pyplot as plt
 # 复用全局样式（含 SimHei 中文字体 + seed）
 sys.path.append(str(Path(__file__).resolve().parents[1] / 'config'))
 from style import setup_style, COLORS  # noqa: E402
+import params as P  # noqa: E402
 
-ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT / 'artifacts' / 'data'
-FIG = ROOT / 'artifacts' / 'figures'
-FIG.mkdir(parents=True, exist_ok=True)
+P.ensure_dirs()
 
 setup_style()
-np.random.seed(42)  # 显式再设一次，保证可复现
+np.random.seed(P.PARAMS['seed'])  # 显式再设一次，保证可复现
 
 # ===== A. 估计 GBM 参数 =====
 # 从日对数收益率重算日 μ、日 σ（与 return_stats.json 一致）
-log_ret = pd.read_csv(DATA / 'log_returns.csv')['Log_Return'].dropna()
+log_ret = pd.read_csv(P.LOG_RETURNS_CSV)['Log_Return'].dropna()
 mu_daily = float(log_ret.mean())       # 日对数收益率均值
 sigma_daily = float(log_ret.std())     # 日对数收益率标准差（样本std）
 
 # 年化：252 个交易日
-steps_per_year = 252
+steps_per_year = P.PARAMS['steps_per_year']
 mu_annual = mu_daily * steps_per_year
 sigma_annual = sigma_daily * np.sqrt(steps_per_year)
 
 # 初始股价取最新收盘价
-clean = pd.read_csv(DATA / 'clean_nvda.csv')
+clean = pd.read_csv(P.CLEAN_CSV)
 S0 = float(clean['Price'].iloc[-1])
 last_date = pd.to_datetime(clean['Date'].iloc[-1])
 
-T = 0.5              # 预测期限（年）
-horizon_days = 126   # 6 个月交易日步数
+T = P.PARAMS['T']                    # 预测期限（年）
+horizon_days = P.PARAMS['horizon_days']   # 6 个月交易日步数
 
 params = {
     'S0': S0,
@@ -52,14 +50,14 @@ params = {
     'steps_per_year': steps_per_year,
     'horizon_days': horizon_days,
 }
-with open(DATA / 'gbm_params.json', 'w', encoding='utf-8') as f:
+with open(P.GBM_PARAMS_JSON, 'w', encoding='utf-8') as f:
     json.dump(params, f, ensure_ascii=False, indent=2)
 
 # ===== B. 模拟 5 条未来路径 =====
 # GBM 离散按日步进（dt=1天）：S(t+1)=S(t)*exp((mu_d-0.5*sigma_d^2)+sigma_d*Z)
 # 随机因子 Z ~ N(0,1)：每天的标准正态随机数，代表市场的随机冲击/不确定性，
 # 正是它让 5 条路径走出不同的未来，体现股价的随机性。
-n_paths = 5
+n_paths = P.PARAMS['n_demo_paths']
 drift = mu_daily - 0.5 * sigma_daily ** 2
 Z = np.random.standard_normal((horizon_days, n_paths))   # 每天每条路径的随机冲击
 daily_factor = np.exp(drift + sigma_daily * Z)           # 每日价格乘子
@@ -83,7 +81,7 @@ ax.set_ylabel('价格 (USD)')
 ax.legend(loc='best')
 fig.autofmt_xdate()
 fig.tight_layout()
-fig.savefig(FIG / '03_gbm_paths.png', dpi=120)
+fig.savefig(P.FIG_GBM_PATHS, dpi=120)
 plt.close(fig)
 
 # ===== 控制台报告 =====

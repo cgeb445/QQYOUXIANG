@@ -15,23 +15,21 @@ from matplotlib.ticker import FuncFormatter
 # 复用全局样式（含 SimHei 中文字体，防中文乱码）
 sys.path.append(str(Path(__file__).resolve().parents[1] / 'config'))
 from style import setup_style, COLORS  # noqa: E402
+import params as P  # noqa: E402
 
-ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT / 'artifacts' / 'data'
-FIG = ROOT / 'artifacts' / 'figures'
-FIG.mkdir(parents=True, exist_ok=True)
+P.ensure_dirs()
 
 setup_style()
 
 # ===== 1. 读取第一部分保存的模拟结果（不重跑） =====
-d = np.load(DATA / 'mc_results.npz')
-final_prices = d['final_prices']          # 10000 个 6 个月后终值
-S0 = float(d['S0'])                        # 当前价 208.64
-mean_price = float(d['mean'])              # 平均预测价 ≈ 237.64
-p5 = float(d['p5'])                        # 5% 分位数 ≈ 127.55（即 5% VaR 价位）
+d = np.load(P.MC_RESULTS_NPZ)
+final_prices = d['final_prices']          # 6 个月后终值数组
+S0 = float(d['S0'])                        # 当前价
+mean_price = float(d['mean'])              # 平均预测价
+p5 = float(d['p5'])                        # 5% 分位数（即 5% VaR 价位）
 
 # 相对当前价的潜在跌幅（最差 5% 情形）
-var_drop_pct = (p5 / S0 - 1) * 100         # ≈ -38.9%
+var_drop_pct = (p5 / S0 - 1) * 100
 
 # ===== 2. 画直方图：主体中性色，左尾 5% 红色突出 =====
 fig, ax = plt.subplots()
@@ -105,7 +103,7 @@ ax.legend(handles=legend_handles, loc='upper right', framealpha=0.85,
           edgecolor=COLORS['light'], facecolor='white')
 
 fig.tight_layout()
-fig.savefig(FIG / '05_var.png', dpi=120)
+fig.savefig(P.FIG_VAR, dpi=120)
 plt.close(fig)
 
 # ===== 5. 控制台报告 =====
@@ -115,4 +113,4 @@ print(f'平均预测价格 mean = ${mean_price:,.2f}')
 print(f'5% VaR (p5)      = ${p5:,.2f}')
 print(f'相对当前价跌幅    = {var_drop_pct:.1f}%')
 print(f'左尾红色区柱数    = {sum(1 for e in edges[:-1] if e < p5)} / {bins}')
-print('已保存 artifacts/figures/05_var.png')
+print('已保存 05_var.png')

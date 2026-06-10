@@ -17,18 +17,16 @@ from matplotlib.patches import Patch
 # 复用全局样式（含 SimHei 中文字体，防中文乱码）
 sys.path.append(str(Path(__file__).resolve().parents[1] / 'config'))
 from style import setup_style, COLORS  # noqa: E402
+import params as P  # noqa: E402
 
-ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT / 'artifacts' / 'data'
-FIG = ROOT / 'artifacts' / 'figures'
-FIG.mkdir(parents=True, exist_ok=True)
+P.ensure_dirs()
 
 setup_style()
 
 # ===== 1. 读取第一部分保存的模拟结果（不重跑） =====
-d = np.load(DATA / 'mc_results.npz')
-final_prices = d['final_prices']          # 10000 个 6 个月后终值
-S0 = float(d['S0'])                        # 当前价 ≈ 208.64
+d = np.load(P.MC_RESULTS_NPZ)
+final_prices = d['final_prices']          # 6 个月后终值数组
+S0 = float(d['S0'])                        # 当前价
 
 # 6 个月简单收益率，换算成百分比更直观
 returns = (final_prices / S0 - 1) * 100    # 单位：%
@@ -122,7 +120,7 @@ ax.legend(handles=legend_handles, loc='upper center', framealpha=0.85,
           edgecolor=COLORS['light'], facecolor='white')
 
 fig.tight_layout()
-fig.savefig(FIG / '06_return_dist.png', dpi=120)
+fig.savefig(P.FIG_RETURN_DIST, dpi=120)
 plt.close(fig)
 
 # ===== 7. 控制台报告 =====
@@ -136,4 +134,4 @@ print(f'95% 分位收益率  = {p95_ret:+.1f}%')
 print(f'盈利概率        = {prob_gain:.1f}%')
 print(f'亏损概率        = {prob_loss:.1f}%')
 print(f'红色亏损区柱数  = {sum(1 for e in edges[:-1] if e < 0)} / {bins}')
-print('已保存 artifacts/figures/06_return_dist.png')
+print('已保存 06_return_dist.png')

@@ -1,0 +1,30 @@
+我的任：建立项目文件夹，初始化git仓库（VScode操作），codex：GPT和Claude code协作（codex的终端）、codex的IDE拓展VScode、work Buddy：负责报告skills的建立、优化
+目标：用英伟达（NVDA）近2年的股票数据，预测英伟达未来6个月的股票
+信息获取：英伟达（NVDA）近2年的股票数据（截至2026.06）
+股票预测：蒙特卡洛模拟
+模型：GBM（几何布朗运动）
+数据获取接口：yfinance（雅虎金融）
+
+总体要求：构建多个agent+skills模式，agent由你来构造，skills由我来寻找如果找到合适的我就扔给你构造的agent并用其工作。要求：（1）每个agent用相应的工作树隔开，防止其同时并行工作时出现冲突造成乱码、代码错误。（2）设计的内容包括但不限于：yfinance、Pandas、Numpy、matplotlib、seaborn、scipy、scikit-learn等。（3）展示完整工作流（附流程图）：
+总控 Agent
+   ↓
+数据获取 Agent
+   ↓
+数据清洗 Agent
+   ↓
+基础股价可视化 Agent
+   ↓
+收益率分析 Agent
+   ↓
+GBM 建模 Agent
+   ↓
+蒙特卡洛风险分析 Agent
+   ↓
+可视化 Agent 汇总全部图表
+   ↓
+代码检查 Agent
+   ↓
+报告写作 Agent。（4）有涉及数据信息要对其进行描述、要求输出专业的图表、代码（要专业但代码不宜过长）。（5）每一步经过我审核才能进行下一步工作
+1.你先调用superpower出一份详细、专业的方案，方案通过我的审核才能进行下一步工作。
+2.构造相应的agent，并为每个agent建立职责描述提示词文件，并保存在对应的agent中，方便其依据开展工作，初版的职责提示词必须由我审核。
+3.用LangGPT提示词对每个agent提示词进行优化，并生成一份简单的提示词优化前后的对比报告MD。接下来通过我审核才能开展下一步工作。

@@ -1,11 +1,21 @@
 # -*- coding: utf-8 -*-
-# 02 数据清洗：读入原始数据 -> 清洗 -> 保存为 clean_nvda.csv
+# 02 数据清洗：读入原始数据 -> 清洗 -> 保存为 clean.csv
+
+import sys
+from pathlib import Path
 
 import pandas as pd
 
+# 统一路径机制：基于本文件位置找到 config 目录并导入集中参数配置
+sys.path.append(str(Path(__file__).resolve().parents[1] / 'config'))
+import params as P  # noqa: E402
+
+# 确保产物目录存在（使本脚本可独立运行）
+P.ensure_dirs()
+
 # 读入原始数据，把 Date 列解析为日期，并设为索引
 df = pd.read_csv(
-    "artifacts/data/raw_nvda.csv",
+    P.RAW_CSV,
     parse_dates=["Date"],   # 把 Date 列解析成日期类型
     index_col="Date",       # 把 Date 列设为索引
 )
@@ -44,7 +54,7 @@ print("清洗后样本数量：", n_after)
 print("被删除的样本数量：", n_before - n_after)
 
 # 保存清洗后的数据（保留日期索引，仅 Price 列）
-df.to_csv("artifacts/data/clean_nvda.csv")
+df.to_csv(P.CLEAN_CSV)
 
 # 9. 使用 df.tail() 查看清洗后的最后几行数据
 print("\n清洗后最后几行数据：")

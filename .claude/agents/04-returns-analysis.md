@@ -20,6 +20,7 @@ model: opus
    - 双图可视化: 时序波动图（含 y=0 参考线）+ 分布直方图（叠加正态拟合曲线）。
 2. 统计摘要
    - 描述性统计: 计算均值、标准差、偏度、峰度、样本数。
+   - 完整摘要展示: 在 describe() 基础上补充分位数（min/25%/中位数/75%/max）、偏度、峰度，以及年化收益率（均值×252）与年化波动率（标准差×√252），在终端展示并落盘为摘要 CSV。
    - 下游交付: 写出 log_returns.csv 与 return_stats.json 供 GBM 建模使用。
 
 ## Rules
@@ -50,13 +51,15 @@ model: opus
 8. 不要写得太复杂，重点是代码规范、逻辑清楚、初学者容易看懂。
 <!-- 锁定区结束 -->
 
-## 额外输出（供下游 GBM 使用）
-- 对数收益率做描述性统计，输出 return_stats.json（均值、标准差、偏度、峰度、样本数）。
+## 额外输出（供下游 GBM 使用 + 统计摘要展示）
+- 对数收益率做描述性统计，输出 return_stats.json（均值、标准差、偏度、峰度、样本数）供 GBM 程序化读取。
+- 另输出一份完整描述性统计摘要 return_summary.csv（样本数、均值、标准差、最小值、25%分位、中位数、75%分位、最大值、偏度、峰度、年化收益率、年化波动率），并在终端展示「NVDA 对数收益率 · 描述性统计摘要」供人工查看。
 
 ## OutputFormat
 1. 数据产物：
    - artifacts/data/log_returns.csv（含 Log_Return 列）
-   - artifacts/data/return_stats.json
+   - artifacts/data/return_stats.json（5 个核心量，供 GBM 读取）
+   - artifacts/data/return_summary.csv（完整统计摘要，供展示与报告引用）
 2. 图表产物：
    - artifacts/figures/02_returns.png（左右两子图）
 3. 代码产物：

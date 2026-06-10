@@ -1,0 +1,131 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<style>
+@page { size: A4; margin: 20mm 18mm 18mm 18mm; }
+* { box-sizing: border-box; }
+body { font-family:"Microsoft YaHei","SimHei",sans-serif; font-size:10.8pt;
+  line-height:1.75; color:#1d1d1f; margin:0; }
+.cover { text-align:center; padding-top:55mm; page-break-after:always; }
+.cover h1 { font-size:27pt; color:#1a2a5e; margin:0 0 6mm; letter-spacing:1px; }
+.cover .sub { font-size:14pt; color:#2c5aa0; margin-bottom:22mm; }
+.cover .meta-bar { display:inline-block; border-top:2px solid #76b900;
+  border-bottom:1px solid #d0d7e2; padding:6mm 10mm; font-size:11pt; color:#333; line-height:2; }
+.cover .meta-bar b { color:#1a2a5e; }
+.cover .disc { margin-top:20mm; font-size:9.5pt; color:#999; max-width:120mm;
+  margin-left:auto; margin-right:auto; }
+h1.sec { font-size:16pt; color:#1a2a5e; border-bottom:2px solid #1a2a5e;
+  padding-bottom:2mm; margin:9mm 0 4mm; page-break-after:avoid; }
+h2.sub { font-size:12.5pt; color:#2c5aa0; border-left:4px solid #76b900;
+  padding-left:3mm; margin:6mm 0 3mm; page-break-after:avoid; }
+p { margin:2.5mm 0; text-align:justify; }
+strong { color:#1a2a5e; }
+table { border-collapse:collapse; width:100%; margin:4mm 0; font-size:9.6pt;
+  page-break-inside:avoid; }
+th,td { border:1px solid #c3cdde; padding:1.8mm 3mm; vertical-align:middle; }
+th { background:#e8eef7; color:#1a2a5e; font-weight:bold; text-align:center; }
+tbody tr:nth-child(even){ background:#f6f8fc; }
+td.num { text-align:center; font-variant-numeric:tabular-nums; }
+td.left { text-align:left; }
+.eq { text-align:center; margin:4mm 0; }
+.eq img { height:26px; }
+.eq.big img { height:34px; }
+figure { text-align:center; margin:5mm 0; page-break-inside:avoid; }
+figure img { width:84%; max-width:158mm; border:1px solid #e4e8f0; }
+figcaption { font-size:9pt; color:#777; font-style:italic; margin-top:1.5mm; }
+.callout { background:#fff8e6; border:1px solid #e0a800; border-left:5px solid #e0a800;
+  padding:4mm 5mm; margin:5mm 0; font-size:10pt; page-break-inside:avoid; }
+.callout::before { content:"\26A0  风险提示"; display:block; font-weight:bold;
+  color:#b8860b; margin-bottom:2mm; }
+.footer-note { font-size:8.6pt; color:#999; border-top:1px solid #ddd;
+  margin-top:6mm; padding-top:2mm; text-align:center; line-height:1.6; }
+</style></head><body>
+<section class="cover"><h1>英伟达（NVDA）股价预测报告</h1><div class="sub">基于几何布朗运动（GBM）的蒙特卡洛模拟</div><div class="meta-bar">估值日 <b>2026-06-08</b>　|　现价 <b>$208.64</b><br>模拟 <b>10,000</b> 条 × 126 交易日　|　随机种子 <b>42</b></div><div class="disc">本报告为统计建模与学习用途的概率分析，不构成任何个性化投资建议、买卖指令或收益承诺。</div></section>
+<h1 class="sec">一、执行摘要</h1>
+<p>本报告以英伟达（NVDA）为标的，基于近 2 年历史对数收益率估计几何布朗运动（GBM）参数，模拟 <strong>10,000</strong> 条未来 6 个月（126 个交易日）价格路径，得到终值的概率分布。核心结论以概率而非单一目标价表述：</p>
+<p><strong>基准分布</strong>：估值日（2026-06-08）收盘价为 <strong>$208.64</strong>。模拟终值的<strong>中位数约 $225.1（+7.9%）</strong>，<strong>均值约 $237.6（+13.9%）</strong>。均值显著高于中位数，反映分布<strong>右偏</strong>（偏度 +0.99）——少数极端上涨路径抬高了均值，中位数更能代表&quot;典型&quot;结果。</p>
+<p><strong>主要上行驱动</strong>：AI 加速器与数据中心需求延续、毛利率维持高位，对应历史样本中年化 27.3% 的强劲漂移。模拟中价格涨破 1.2 倍的概率约 <strong>37.9%</strong>，涨破 1.5 倍的概率约 <strong>16.4%</strong>。</p>
+<p><strong>主要下行风险</strong>：分布左尾偏厚。<strong>6 个月内出现亏损的概率约 41.3%</strong>；5% 分位（VaR）对应价格 <strong>$127.6，即约 -38.9%</strong> 的回撤；跌破 0.8 倍的概率约 <strong>19.6%</strong>。</p>
+<p><strong>最影响信心的模型局限</strong>：GBM 假设波动率恒定、收益率服从对数正态、价格路径连续无跳跃。而 NVDA 真实日收益呈现<strong>超额峰度 4.97（肥尾）与负偏（-0.31）</strong>，意味着真实世界的极端下跌比模型假设更频繁、更剧烈。<strong>模型最大的风险不是算错了数，而是生成收益的世界变化得比参数更快。</strong></p>
+<p><strong>决策含义（在上述假设下）</strong>：当前价格隐含&quot;优秀执行已被部分定价&quot;的情形。回报呈<strong>正偏但非对称</strong>——上行尾部诱人，但下行尾部足够厚，使得仓位规模与风险承受能力比方向判断更关键。</p>
+<figure><img src="file:///C:/Users/10448/Desktop/%E8%8B%B1%E4%BC%9F%E8%BE%BE%EF%BC%88NVDA%EF%BC%89%E8%82%A1%E7%A5%A8%E9%A2%84%E6%B5%8B/artifacts/figures/summary_dashboard.png"><figcaption>图 0　六图总览仪表盘：历史股价、收益率、GBM 路径、终值分布、VaR 与收益率分布。</figcaption></figure>
+<h1 class="sec">二、数据与假设</h1>
+<table><thead><tr><th>项目</th><th>取值</th><th>来源 / 说明</th></tr></thead><tbody><tr><td class="left">标的</td><td class="left">英伟达 NVDA</td><td class="left">—</td></tr><tr><td class="left">估值日 / 现价</td><td class="left">2026-06-08 / $208.64</td><td class="left">历史数据末日收盘价</td></tr><tr><td class="left">历史数据窗口</td><td class="left">2024-06-10 ～ 2026-06-08（约 2 年，500 个交易日）</td><td class="left">yfinance，失败回退模拟</td></tr><tr><td class="left">预测期限</td><td class="left">6 个月（126 个交易日，T=0.5 年）</td><td class="left">配置参数</td></tr><tr><td class="left">漂移率 μ（日 / 年化）</td><td class="left">0.001082 / 27.3%</td><td class="left">历史对数收益率均值 ×252</td></tr><tr><td class="left">波动率 σ（日 / 年化）</td><td class="left">0.030431 / 48.3%</td><td class="left">历史对数收益率标准差 ×√252</td></tr><tr><td class="left">模拟路径数</td><td class="left">10,000 条</td><td class="left">蒙特卡洛规模</td></tr><tr><td class="left">随机种子</td><td class="left">42</td><td class="left">保证结果可复现</td></tr></tbody></table>
+<p><strong>数据日期提示</strong>：所有参数均源自截至 2026-06-08 的历史窗口。若市场已发生新的重大变化（财报、政策、估值切换），参数会迅速过时，请以最新数据重估。</p>
+<p><strong>关键假设的诚实披露</strong>：μ 与 σ 完全由&quot;近 2 年历史&quot;估出。这 2 年恰逢 AI 行情强势期（区间累计涨幅 +71.6%），因此<strong>漂移假设很可能被一段异常强劲的历史所锚定</strong>（详见第八节偏差审计）。本报告不假装这个 μ 是中性的。</p>
+<h1 class="sec">三、模型方法论</h1>
+<p>几何布朗运动的连续形式为：</p>
+<div class="eq"><img src="file:///C:/Users/10448/Desktop/%E8%8B%B1%E4%BC%9F%E8%BE%BE%EF%BC%88NVDA%EF%BC%89%E8%82%A1%E7%A5%A8%E9%A2%84%E6%B5%8B/artifacts/figures/eq/eq_gbm.png"></div>
+<p>其中 <strong>μ（漂移）</strong> 为价格的期望增长率（取历史年化收益率），<strong>σ（波动率）</strong> 决定路径发散程度，<strong>dW</strong> 为维纳过程增量，提供随机性。</p>
+<p>离散模拟采用对数正态步进（避免负价、数值稳定）：</p>
+<div class="eq big"><img src="file:///C:/Users/10448/Desktop/%E8%8B%B1%E4%BC%9F%E8%BE%BE%EF%BC%88NVDA%EF%BC%89%E8%82%A1%E7%A5%A8%E9%A2%84%E6%B5%8B/artifacts/figures/eq/eq_step.png"></div>
+<p>日参数与年化参数的换算关系为：</p>
+<div class="eq big"><img src="file:///C:/Users/10448/Desktop/%E8%8B%B1%E4%BC%9F%E8%BE%BE%EF%BC%88NVDA%EF%BC%89%E8%82%A1%E7%A5%A8%E9%A2%84%E6%B5%8B/artifacts/figures/eq/eq_annual.png"></div>
+<p>用日参数迭代 126 步、重复 10,000 次，即得终值分布。<strong>GBM 的价值在于提供一个透明、可复现的基线</strong>；但它对跳跃（财报/政策冲击）、波动率聚集、估值压缩、离散业务事件处理薄弱。换言之，GBM 适合回答&quot;平稳世界里价格大致怎么扩散&quot;，不适合回答&quot;黑天鹅来了会怎样&quot;。</p>
+<p>下图为按上述步进生成的 5 条示例路径，直观展示同一组参数下路径如何向不同方向发散：</p>
+<figure><img src="file:///C:/Users/10448/Desktop/%E8%8B%B1%E4%BC%9F%E8%BE%BE%EF%BC%88NVDA%EF%BC%89%E8%82%A1%E7%A5%A8%E9%A2%84%E6%B5%8B/artifacts/figures/03_gbm_paths.png"><figcaption>图 1　GBM 模拟的 5 条未来 6 个月示例价格路径。</figcaption></figure>
+<h1 class="sec">四、历史股价与收益率分析</h1>
+<h2 class="sub">4.1　历史股价走势</h2>
+<p>过去 2 年 NVDA 从约 $121.6 上行至 $208.64，区间累计涨幅约 <strong>+71.6%</strong>，期间最低 $94.18、最高 $235.47。走势整体向上但波动剧烈，体现高成长科技股的典型特征。</p>
+<figure><img src="file:///C:/Users/10448/Desktop/%E8%8B%B1%E4%BC%9F%E8%BE%BE%EF%BC%88NVDA%EF%BC%89%E8%82%A1%E7%A5%A8%E9%A2%84%E6%B5%8B/artifacts/figures/01_price_trend.png"><figcaption>图 2　NVDA 近 2 年收盘价走势。</figcaption></figure>
+<h2 class="sub">4.2　对数收益率分析</h2>
+<p>对数收益率定义为：</p>
+<div class="eq"><img src="file:///C:/Users/10448/Desktop/%E8%8B%B1%E4%BC%9F%E8%BE%BE%EF%BC%88NVDA%EF%BC%89%E8%82%A1%E7%A5%A8%E9%A2%84%E6%B5%8B/artifacts/figures/eq/eq_logret.png"></div>
+<p>基于 499 个日对数收益率样本，核心统计量如下：</p>
+<table><thead><tr><th>统计量</th><th>数值</th><th>含义</th></tr></thead><tbody><tr><td class="left">日均值</td><td class="num">0.001082</td><td class="left">年化 ≈ 27.3%</td></tr><tr><td class="left">日标准差</td><td class="num">0.030431</td><td class="left">年化 ≈ 48.3%（高波动）</td></tr><tr><td class="left">偏度</td><td class="num">-0.308</td><td class="left">左偏：极端下跌略多于极端上涨</td></tr><tr><td class="left">峰度</td><td class="num">4.97</td><td class="left">远超正态的 3，肥尾：极端事件频率高于正态假设</td></tr><tr><td class="left">单日最大跌幅</td><td class="num">−18.6%</td><td class="left">真实存在的剧烈单日冲击</td></tr><tr><td class="left">单日最大涨幅</td><td class="num">+17.2%</td><td class="left">—</td></tr></tbody></table>
+<figure><img src="file:///C:/Users/10448/Desktop/%E8%8B%B1%E4%BC%9F%E8%BE%BE%EF%BC%88NVDA%EF%BC%89%E8%82%A1%E7%A5%A8%E9%A2%84%E6%B5%8B/artifacts/figures/02_returns.png"><figcaption>图 3　日对数收益率时序与分布。</figcaption></figure>
+<p><strong>这里埋下了 GBM 的第一道裂缝</strong>：GBM 假设收益率服从正态（峰度=3、偏度=0），而真实数据是<strong>负偏 + 肥尾</strong>。这意味着后续模拟很可能<strong>低估了左尾的厚度与下跌的剧烈程度</strong>——一个在第七节会被反复强调的结构性局限。</p>
+<h1 class="sec">五、蒙特卡洛模拟结果</h1>
+<p>10,000 条路径在 6 个月末的终值分布如下：</p>
+<table><thead><tr><th>指标</th><th>结果</th><th>相对现价</th><th>解读</th></tr></thead><tbody><tr><td class="left">均值终值</td><td class="num">$237.64</td><td class="num">+13.9%</td><td class="left">受上行尾部抬高，非典型结果</td></tr><tr><td class="left">中位数终值</td><td class="num">$225.14</td><td class="num">+7.9%</td><td class="left">更具代表性的中枢情形</td></tr><tr><td class="left">标准差</td><td class="num">$82.43</td><td class="num">—</td><td class="left">分布很宽，不确定性大</td></tr><tr><td class="left">5% 分位（VaR）</td><td class="num">$127.55</td><td class="num">-38.9%</td><td class="left">严重下行情景</td></tr><tr><td class="left">25% 分位</td><td class="num">$178.16</td><td class="num">-14.6%</td><td class="left">温和下行情景</td></tr><tr><td class="left">75% 分位</td><td class="num">$283.84</td><td class="num">+36.0%</td><td class="left">温和上行情景</td></tr><tr><td class="left">95% 分位</td><td class="num">$388.36</td><td class="num">+86.1%</td><td class="left">强势上行情景</td></tr><tr><td class="left">最小 / 最大</td><td class="num">$51.5 / $812.5</td><td class="num">−75% / +289%</td><td class="left">模拟极值</td></tr></tbody></table>
+<p><strong>关键概率（在给定假设下）</strong>：</p>
+<table><thead><tr><th>事件</th><th>概率</th></tr></thead><tbody><tr><td class="left">6 个月内亏损 P(终值 &lt; 现价)</td><td class="num">41.3%</td></tr><tr><td class="left">涨破 1.2×（&gt;$250）</td><td class="num">37.9%</td></tr><tr><td class="left">涨破 1.5×（&gt;$313）</td><td class="num">16.4%</td></tr><tr><td class="left">跌破 0.8×（&lt;$167）</td><td class="num">19.6%</td></tr><tr><td class="left">跌破 0.5×（&lt;$104，腰斩）</td><td class="num">1.3%</td></tr></tbody></table>
+<figure><img src="file:///C:/Users/10448/Desktop/%E8%8B%B1%E4%BC%9F%E8%BE%BE%EF%BC%88NVDA%EF%BC%89%E8%82%A1%E7%A5%A8%E9%A2%84%E6%B5%8B/artifacts/figures/04_mc_dist.png"><figcaption>图 4　10,000 条路径的终值分布与扇形区间。</figcaption></figure>
+<p><strong>分布特征解读</strong>：</p>
+<p><strong>① 右偏</strong>——源于 GBM 的对数正态结构：价格不会跌破 0，却可无限上涨，故均值被右尾拉高。中位数 $225.1 比均值 $237.6 更适合作为&quot;典型预期&quot;，用均值会系统性高估。</p>
+<p><strong>② 置信带很宽</strong>——5%–95% 区间从 $127.6 到 $388.4，跨度近 $260，超过现价本身。这是 48% 年化波动率的直接后果：高波动意味着模型本身就承认&quot;我不太确定&quot;。</p>
+<p><strong>③ 盈亏近乎五五开</strong>——尽管漂移为正，亏损概率仍达 41.3%，因为高波动稀释了正漂移的方向性优势。这正是&quot;业务很好&quot;与&quot;股票现在值不值得买&quot;必须分开看的量化证据。</p>
+<h1 class="sec">六、基本面解读：假设能否被业务支撑？</h1>
+<p>模拟里的 μ=27.3% 不是凭空而来，它隐含着对 NVDA 业务的一组判断。把模型输入&quot;翻译&quot;回业务驱动，逐项追问：</p>
+<p><strong>收入增长</strong>——数据中心与 AI 加速器需求是核心引擎，叠加网络（NVLink/InfiniBand）、软件（CUDA 生态）、汽车与机器人等增量。27.3% 的年化漂移要求需求继续高速兑现，等于假设 AI 资本开支周期不在预测期内见顶。</p>
+<p><strong>利润率</strong>——高毛利依赖定价权与产品组合。竞争（AMD、自研 ASIC）、供给约束放松、客户议价力上升，都可能压缩毛利。</p>
+<p><strong>再投资与产能</strong>——依赖晶圆代工先进制程与高带宽存储（HBM）供给、客户部署节奏，产能与供给链是兑现增长的物理约束。</p>
+<p><strong>风险项</strong>——出口管制、超大规模客户的议价权与自研芯片替代、需求周期性，以及<strong>估值倍数压缩</strong>：即便业绩达标，市场愿意支付的市盈率下降也会独立打击股价。</p>
+<p><strong>核心追问</strong>：业务基本面是否足以支撑模型采用的漂移？答案是&quot;部分支撑、但高度依赖 AI 周期不转向&quot;。<strong>强劲的业务质量不等于此刻的股票吸引力</strong>——后者还取决于当前价格已经定价了多少乐观预期。</p>
+<h1 class="sec">七、概率与市场周期视角</h1>
+<p>把结论放进&quot;赔率—赔付—风险补偿&quot;的框架：</p>
+<p><strong>市场共识在定价什么？</strong> 当前 $208 的价位，大概率已隐含&quot;AI 龙头地位稳固 + 数据中心持续高增&quot;的乐观叙事。也就是说，<strong>优秀执行已被部分定价</strong>，平庸的好消息未必能再推高股价，而任何低于预期都可能引发剧烈回调。</p>
+<p><strong>哪个情景赔率最高，哪个赔付最高？</strong> 赔率最高的是中枢区间（25%–75% 分位，约 $178–$284，占一半概率）；赔付最高的是右尾（涨破 1.5× 概率 16.4%，但回报 +50% 以上）。二者并不重合——<strong>最可能的结果不是最诱人的结果</strong>。</p>
+<p><strong>考虑风险后是否有吸引力？</strong> 上行尾部诱人，但 41% 的亏损概率与 −39% 的 5% 分位意味着风险补偿并不慷慨。是否吸引取决于投资者能否承受 6 个月内约 20% 概率跌破 $167 的波动，而非取决于均值是否为正。<strong>赔率有利不代表单次结果有利。</strong></p>
+<h1 class="sec">八、尾部风险与模型脆弱性审查</h1>
+<p>这是本报告最该被认真对待的一节。GBM 的最大问题不是公式错，而是它对世界的假设太温和。</p>
+<p><strong>GBM 没有捕捉的下行事件</strong>——出口管制升级、重大客户削减资本开支、供应链冲击（HBM/代工）、监管或反垄断、会计意外、AI 资本开支周期突然回调。这些都是<strong>跳跃（jump）</strong>，而 GBM 的连续路径假设里根本没有跳跃。</p>
+<p><strong>真实数据已经在报警</strong>——第 4.2 节显示历史日收益峰度 4.97（肥尾）、负偏 -0.31，单日曾跌 18.6%。GBM 用正态生成冲击，<strong>系统性低估了左尾</strong>——真实的 5% 分位很可能比模型的 $127.6 更低。</p>
+<p><strong>路径依赖</strong>——即使终值回到高位，中途一次深度回撤也可能触发止损、追加保证金，或迫使投资者在最差时点离场。终值分布看不见&quot;过程中的痛&quot;。</p>
+<p><strong>对参数的脆弱性</strong>——μ 与 σ 都是从一段异常强劲历史估出的点估计。波动率小幅上升或漂移回归常态，结论就会明显恶化（见第九节）。</p>
+<div class="callout">最重要的风险不是模拟在数值上算错了，而是生成收益的世界变化得比模型参数更新得更快。</div>
+<h1 class="sec">九、敏感性与压力测试</h1>
+<p>VaR 定义为最差分位相对现价的损失：</p>
+<div class="eq"><img src="file:///C:/Users/10448/Desktop/%E8%8B%B1%E4%BC%9F%E8%BE%BE%EF%BC%88NVDA%EF%BC%89%E8%82%A1%E7%A5%A8%E9%A2%84%E6%B5%8B/artifacts/figures/eq/eq_var.png"></div>
+<p>把关键假设各自施压，观察中位数与 5% 分位的移动（解析近似，与模拟基准一致）：</p>
+<table><thead><tr><th>情景</th><th>漂移 μ</th><th>波动率 σ</th><th>中位数终值</th><th>5% 分位</th><th>相对基准</th></tr></thead><tbody><tr><td class="left">基准</td><td class="num">27.3%</td><td class="num">48.3%</td><td class="num">$225.6</td><td class="num">$128.6</td><td class="left">—</td></tr><tr><td class="left">漂移减半</td><td class="num">13.6%</td><td class="num">48.3%</td><td class="num">$210.7</td><td class="num">~$120</td><td class="left">中枢 −7%</td></tr><tr><td class="left">漂移归零（回归常态）</td><td class="num">0%</td><td class="num">48.3%</td><td class="num">$196.8</td><td class="num">$112.2</td><td class="left">中枢 −13%，已低于现价</td></tr><tr><td class="left">波动率 ×1.3（regime shift）</td><td class="num">27.3%</td><td class="num">62.8%</td><td class="num">$216.7</td><td class="num">$104.4</td><td class="left">左尾急剧恶化</td></tr><tr><td class="left">组合下行（低漂移+高波动）</td><td class="num">0%</td><td class="num">62.8%</td><td class="num">~$188</td><td class="num">~$96</td><td class="left">跌破现价且左尾击穿 $100</td></tr></tbody></table>
+<p><strong>对中枢影响最大的是漂移 μ</strong>：一旦漂移从&quot;AI 异常期&quot;回归常态（归零），中位数跌到 $197，低于现价——正回报的故事几乎完全由那段异常强劲的历史漂移撑着。</p>
+<p><strong>对左尾影响最大的是波动率 σ</strong>：波动率上调 30%，5% 分位从 $128 砸到 $104。而在市场转向时，恰恰是波动率会先飙升，GBM 却假设它恒定——这是模型最危险的盲区。</p>
+<figure><img src="file:///C:/Users/10448/Desktop/%E8%8B%B1%E4%BC%9F%E8%BE%BE%EF%BC%88NVDA%EF%BC%89%E8%82%A1%E7%A5%A8%E9%A2%84%E6%B5%8B/artifacts/figures/05_var.png"><figcaption>图 5　5% VaR 左尾风险：最差 5% 情景的损失分布。</figcaption></figure>
+<figure><img src="file:///C:/Users/10448/Desktop/%E8%8B%B1%E4%BC%9F%E8%BE%BE%EF%BC%88NVDA%EF%BC%89%E8%82%A1%E7%A5%A8%E9%A2%84%E6%B5%8B/artifacts/figures/06_return_dist.png"><figcaption>图 6　6 个月持有期收益率分布与盈亏概率。</figcaption></figure>
+<h1 class="sec">十、认知偏差审计</h1>
+<p>用一组检查清单审视本报告自身可能的偏差：</p>
+<p><strong>锚定（Anchoring）</strong>——最大的偏差风险。μ=27.3% 直接锚定于近 2 年 +71.6% 的异常行情。若用更长周期或考虑均值回归，漂移理应更保守。报告已在第二、九节披露并做了归零压力测试。</p>
+<p><strong>可得性（Availability）</strong>——AI 叙事过于鲜活，容易把&quot;听得最多的故事&quot;当成&quot;最可能的结果&quot;。报告刻意用概率（亏损 41%）对冲叙事诱惑。</p>
+<p><strong>过度自信（Overconfidence）</strong>——10,000 条路径容易制造&quot;很精确&quot;的错觉。但路径再多也只是在重复同一组可能错误的假设，精度不等于准确。</p>
+<p><strong>确认偏差（Confirmation）</strong>——报告刻意给下行假设与上行假设同等笔墨（压力测试、肥尾披露）。</p>
+<p><strong>基率忽视（Base-rate neglect）</strong>——历史上能长期维持 27% 年化漂移的大型科技股极为稀少；对照大盘科技股的历史基率，会自然得出更谨慎的漂移。</p>
+<p><strong>最大的偏差风险一句话</strong>：整份分析对正回报的信心，主要来自一段<strong>可能不可重复的强势历史</strong>被当成了对未来的中性估计——这是锚定与基率忽视的叠加。</p>
+<h1 class="sec">十一、结论与风险提示</h1>
+<p><strong>模型在给定假设下提示什么</strong>：未来 6 个月，NVDA 终值中位数约 $225.1（+7.9%），分布右偏、置信带很宽（5%–95% 为 $127.6–$388.4）。涨破 1.2× 概率约 38%，但 6 个月内亏损概率也高达 41%，5% 分位对应约 -39% 的回撤。回报呈<strong>正偏但高度非对称</strong>的特征。</p>
+<p><strong>模型不知道什么</strong>：它不知道任何跳跃事件（政策、财报、供应链、估值切换），不知道波动率会在市场转向时飙升，也不知道当前价格已经定价了多少乐观预期。它的正回报中枢几乎完全依赖一段异常强劲历史所估出的漂移。</p>
+<p><strong>什么证据会改变结论</strong>：</p>
+<p>· 漂移层面——AI 资本开支见顶信号、数据中心收入增速放缓、毛利率拐点、自研芯片替代加速，应下调 μ，中枢可能跌破现价。</p>
+<p>· 波动率层面——宏观或行业进入高波动 regime，应上调 σ，左尾显著恶化。</p>
+<p>· 估值层面——市场风险偏好下降导致倍数压缩，GBM 完全未建模，需独立评估。</p>
+<div class="callout">本报告基于几何布朗运动这一简化模型和历史参数，仅用于统计建模与学习目的。蒙特卡洛模拟输出的是概率分布，不是对未来价格的预测或保证，更不构成任何个性化的买入、卖出或持有建议。模拟系统性低估了肥尾与跳跃风险，真实损失可能超过 5% 分位所示。任何投资决策都应结合最新的基本面、估值、个人风险承受能力并咨询持牌专业人士。据此操作，风险自负。</div>
+<div class="footer-note">报告生成日期：2026-06-10　|　数据截至：2026-06-08　|　模拟规模：10,000 条路径 × 126 交易日　|　随机种子：42（可复现）<br>分析框架：综合运用尾部风险（肥尾与脆弱性）、基本面估值（漂移与业务驱动桥接）、概率与周期（赔率—赔付）、认知偏差审计四重视角。</div>
+</body></html>

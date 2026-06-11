@@ -1,4 +1,4 @@
-我的任：建立项目文件夹，初始化git仓库（VScode操作），codex：GPT和Claude code协作（codex的终端）、codex的IDE拓展VScode、work Buddy：负责报告skills的建立、优化
+
 目标：用英伟达（NVDA）近2年的股票数据，预测英伟达未来6个月的股票
 信息获取：英伟达（NVDA）近2年的股票数据（截至2026.06）
 股票预测：蒙特卡洛模拟

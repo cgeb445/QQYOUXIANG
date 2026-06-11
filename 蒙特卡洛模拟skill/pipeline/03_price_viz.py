@@ -29,7 +29,7 @@ fig, ax = plt.subplots()
 ax.plot(df.index, df['Price'], color=COLORS['primary'], linewidth=2)
 
 # 第 4 步：添加标题和横纵轴名称
-ax.set_title('NVIDIA（NVDA）历史收盘价走势', fontsize=15, fontweight='bold')
+ax.set_title(f"{P.PARAMS['company_cn']}（{P.PARAMS['ticker']}）历史收盘价走势", fontsize=15, fontweight='bold')
 ax.set_xlabel('日期')
 ax.set_ylabel('股票价格')
 

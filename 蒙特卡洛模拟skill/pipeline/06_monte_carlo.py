@@ -113,7 +113,7 @@ ax.annotate(f'当前价 ${S0:,.2f}',
 # 纵轴价格用美元格式
 ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _pos: f'${v:,.0f}'))
 
-ax.set_title('NVDA 蒙特卡洛模拟：10,000 种可能的未来走势（未来6个月）',
+ax.set_title(f"{P.PARAMS['ticker']} 蒙特卡洛模拟：10,000 种可能的未来走势（未来6个月）",
              fontsize=15, fontweight='bold', pad=12)
 ax.set_xlabel('交易日期')
 ax.set_ylabel('价格（美元）')

@@ -82,7 +82,7 @@ ax.annotate(
 # ===== 4. 坐标轴 / 标题 / 图例 =====
 # 横轴价格用美元格式
 ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _pos: f'${v:,.0f}'))
-ax.set_title('NVDA 6个月后价格分布与 5% VaR 风险',
+ax.set_title(f"{P.PARAMS['ticker']} 6个月后价格分布与 5% VaR 风险",
              fontsize=15, fontweight='bold', pad=12)
 ax.set_xlabel('6个月后模拟价格（美元）')
 ax.set_ylabel('频数')

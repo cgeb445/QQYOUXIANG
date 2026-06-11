@@ -22,8 +22,8 @@ REPORT_DIR = ARTIFACTS_ROOT / 'reports'
 
 # ===== 可调参数（换标的/区间/规模只改这里）=====
 PARAMS = {
-    'ticker': 'NVDA',          # 股票代码（换标的改这里）
-    'company_cn': '英伟达',     # 公司中文名（用于报告标题）
+    'ticker': 'INTC',          # 股票代码（换标的改这里）
+    'company_cn': '英特尔',     # 公司中文名（用于报告标题）
     'period': '2y',            # 历史数据区间
     'seed': 42,                # 随机种子（保证可复现）
     'steps_per_year': 252,     # 年交易日数

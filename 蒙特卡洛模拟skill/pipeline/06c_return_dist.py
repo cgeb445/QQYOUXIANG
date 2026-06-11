@@ -101,7 +101,7 @@ ax.text(
 # ===== 6. 坐标轴 / 标题 / 图例 =====
 # 横轴用百分比格式（加 % 号）
 ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _pos: f'{v:.0f}%'))
-ax.set_title('NVDA 未来6个月收益率分布（10,000条模拟）',
+ax.set_title(f"{P.PARAMS['ticker']} 未来6个月收益率分布（10,000条模拟）",
              fontsize=15, fontweight='bold', pad=12)
 ax.set_xlabel('6个月收益率')
 ax.set_ylabel('频数')

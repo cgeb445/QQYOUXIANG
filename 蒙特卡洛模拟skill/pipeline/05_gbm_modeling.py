@@ -75,7 +75,7 @@ palette = [COLORS['primary'], COLORS['accent'], COLORS['danger'],
 for i in range(n_paths):
     ax.plot(x_axis, paths[:, i], color=palette[i], lw=1.6, label=f'路径{i + 1}')
 ax.axhline(S0, color='gray', ls='--', lw=1.2, label=f'初始价格 S0={S0:.2f}')
-ax.set_title('NVDA 未来6个月 GBM 模拟价格路径（5条）')
+ax.set_title(f"{P.PARAMS['ticker']} 未来6个月 GBM 模拟价格路径（5条）")
 ax.set_xlabel('未来交易日')
 ax.set_ylabel('价格 (USD)')
 ax.legend(loc='best')

@@ -45,7 +45,7 @@ for ax, (path, title) in zip(axes, PANELS):
     print(f'  已嵌入 [{embedded}/6] {Path(path).name}  ({img.shape[1]}x{img.shape[0]} px)')
 
 # 第 4 步：加总标题，字号大、加粗
-fig.suptitle('NVDA 蒙特卡洛-GBM 预测总览',
+fig.suptitle(f"{P.PARAMS['ticker']} 蒙特卡洛-GBM 预测总览",
              fontsize=34, fontweight='bold', y=0.995)
 
 # 第 5 步：紧凑布局，并下压顶部留出 suptitle 空间，避免与子图重叠
